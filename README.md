@@ -45,3 +45,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Simulated process model, telemetry points, supervisory state, alarm dashboard. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Use isolated synthetic plant only; generate measurements and alarms, validate display freshness and mock bounded setpoints; no real industrial connections or control instructions.
+
+### Executable acceptance workload
+Simulate changing tank level and sensor loss, verify alarm and stale indicator; reject invalid mock setpoint.
+
+### Formal obligations
+Data quality tagging, bounded simulated values and authorization of mock actions. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Display lag, alarm latency and sample throughput. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
